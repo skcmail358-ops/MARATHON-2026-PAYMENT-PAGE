@@ -2,192 +2,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marathon 2026 - Registration Payment</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marathon 2026 - Payment</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 25px 15px;
-            font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(135deg, #142238, #1d304b);
-        }
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #142238, #263d5b);
+}
 
-        .container {
-            width: 100%;
-            max-width: 550px;
-            background: #ffffff;
-            border-radius: 27px;
-            padding: 38px 30px;
-            text-align: center;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
-        }
+.card {
+    width: 100%;
+    max-width: 550px;
+    background: white;
+    border-radius: 26px;
+    padding: 40px 30px;
+    text-align: center;
+}
 
-        .college-name {
-            color: #3768c9;
-            font-size: 15px;
-            font-weight: bold;
-            letter-spacing: 2.5px;
-            line-height: 1.6;
-            margin-bottom: 8px;
-        }
+.college {
+    color: #3768c9;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
 
-        h1 {
-            color: #111111;
-            font-size: 36px;
-            margin-bottom: 10px;
-        }
+h1 {
+    font-size: 36px;
+    margin: 12px 0;
+    color: #111;
+}
 
-        .subtitle {
-            color: #626262;
-            font-size: 18px;
-            margin-bottom: 32px;
-        }
+.subtitle {
+    color: #666;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
 
-        .category-title {
-            font-size: 20px;
-            font-weight: bold;
-            color: #171717;
-            margin-bottom: 23px;
-        }
+.instruction {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 24px;
+}
 
-        .pay-button {
-            display: block;
-            width: 100%;
-            background: #16a34a;
-            color: white;
-            text-decoration: none;
-            padding: 21px 12px;
-            border-radius: 17px;
-            margin-bottom: 15px;
-            transition: 0.2s ease;
-        }
+.pay-button {
+    display: block;
+    width: 100%;
+    padding: 22px;
+    background: #16a34a;
+    color: white;
+    text-decoration: none;
+    border-radius: 16px;
+    font-size: 23px;
+    font-weight: bold;
+    transition: 0.2s;
+}
 
-        .pay-button:hover {
-            background: #12833d;
-            transform: translateY(-2px);
-        }
+.pay-button:hover {
+    background: #12833d;
+}
 
-        .pay-button strong {
-            display: block;
-            font-size: 23px;
-            margin-bottom: 5px;
-        }
+.pay-button:active {
+    transform: scale(0.98);
+}
 
-        .pay-button span {
-            font-size: 15px;
-        }
+.upi-box {
+    margin-top: 28px;
+    padding: 18px;
+    border-radius: 15px;
+    background: #f1f2f4;
+}
 
-        .upi-box {
-            background: #f1f2f4;
-            border-radius: 16px;
-            padding: 17px 10px;
-            margin-top: 26px;
-            margin-bottom: 22px;
-        }
+.upi-label {
+    color: #777;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
 
-        .upi-label {
-            color: #777777;
-            font-size: 14px;
-            font-weight: bold;
-            letter-spacing: 1.5px;
-            margin-bottom: 7px;
-        }
+.upi-id {
+    font-size: 20px;
+    font-weight: bold;
+    color: #111;
+}
 
-        .upi-id {
-            color: #111111;
-            font-size: 20px;
-            font-weight: bold;
-            word-break: break-word;
-        }
+.note {
+    margin-top: 22px;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+}
 
-        .instructions {
-            color: #777777;
-            font-size: 14px;
-            line-height: 1.65;
-            margin-top: 18px;
-        }
+@media(max-width: 480px) {
+    .card {
+        padding: 32px 20px;
+    }
 
-        @media (max-width: 480px) {
-            .container {
-                padding: 32px 20px;
-            }
-
-            .college-name {
-                font-size: 12px;
-                letter-spacing: 1.5px;
-            }
-
-            h1 {
-                font-size: 30px;
-            }
-
-            .subtitle {
-                font-size: 16px;
-            }
-
-            .category-title {
-                font-size: 18px;
-            }
-        }
-    </style>
+    h1 {
+        font-size: 30px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="container">
+<div class="card">
 
-        <div class="college-name">
-            SHRI KUMARAN COLLEGE OF ARTS AND SCIENCE
-        </div>
-
-        <h1>MARATHON 2026</h1>
-
-        <p class="subtitle">Registration Payment</p>
-
-        <p class="category-title">
-            Choose your registration category
-        </p>
-
-        <!-- SCHOOL BOYS / GIRLS - ₹100 -->
-        <a class="pay-button"
-           href="upi://pay?pa=bhqr.2091961a%40sib&amp;pn=KUMARAN%20COLLEGE%20CANTEEN&amp;am=100&amp;cu=INR&amp;tn=Marathon%202026%20Registration">
-            <strong>PAY ₹100</strong>
-            <span>School Boys / Girls</span>
-        </a>
-
-        <!-- MEN / WOMEN - ₹200 -->
-        <a class="pay-button"
-           href="upi://pay?pa=bhqr.2091961a%40sib&amp;pn=KUMARAN%20COLLEGE%20CANTEEN&amp;am=200&amp;cu=INR&amp;tn=Marathon%202026%20Registration">
-            <strong>PAY ₹200</strong>
-            <span>Men / Women</span>
-        </a>
-
-        <!-- COLLEGE UPI DETAILS -->
-        <div class="upi-box">
-            <div class="upi-label">COLLEGE UPI ID</div>
-            <div class="upi-id">bhqr.2091961A@sib</div>
-        </div>
-
-        <p class="instructions">
-            Tap the correct amount button. Your phone should show
-            the available UPI applications. Verify the recipient
-            name and payment amount before entering your UPI PIN.
-            After successful payment, return to the registration
-            form and upload your payment confirmation screenshot.
-        </p>
-
+    <div class="college">
+        SHRI KUMARAN COLLEGE OF ARTS AND SCIENCE
     </div>
+
+    <h1>MARATHON 2026</h1>
+
+    <p class="subtitle">Registration Payment</p>
+
+    <p class="instruction">
+        Click below to make your payment
+    </p>
+
+    <a class="pay-button"
+       href="upi://pay?pa=bhqr.2091961a%40sib&amp;pn=KUMARAN%20COLLEGE%20CANTEEN&amp;cu=INR&amp;tn=Marathon%202026%20Registration">
+        OPEN COLLEGE PAYMENT
+    </a>
+
+    <div class="upi-box">
+        <div class="upi-label">COLLEGE UPI ID</div>
+        <div class="upi-id">bhqr.2091961A@sib</div>
+    </div>
+
+    <p class="note">
+        Enter your registration payment amount manually
+        in your UPI application. Verify the college
+        recipient details before completing payment.
+        After successful payment, return to the
+        registration form and upload your screenshot.
+    </p>
+
+</div>
 
 </body>
 </html>
