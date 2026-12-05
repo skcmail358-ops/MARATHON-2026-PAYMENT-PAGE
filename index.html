@@ -1,159 +1,145 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marathon 2026 - Payment</title>
-
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #142238, #263d5b);
-}
-
-.card {
-    width: 100%;
-    max-width: 550px;
-    background: white;
-    border-radius: 26px;
-    padding: 40px 30px;
-    text-align: center;
-}
-
-.college {
-    color: #3768c9;
-    font-size: 14px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    line-height: 1.6;
-}
-
-h1 {
-    font-size: 36px;
-    margin: 12px 0;
-    color: #111;
-}
-
-.subtitle {
-    color: #666;
-    font-size: 18px;
-    margin-bottom: 35px;
-}
-
-.instruction {
-    font-size: 19px;
-    font-weight: bold;
-    margin-bottom: 24px;
-}
-
-.pay-button {
-    display: block;
-    width: 100%;
-    padding: 22px;
-    background: #16a34a;
-    color: white;
-    text-decoration: none;
-    border-radius: 16px;
-    font-size: 23px;
-    font-weight: bold;
-    transition: 0.2s;
-}
-
-.pay-button:hover {
-    background: #12833d;
-}
-
-.pay-button:active {
-    transform: scale(0.98);
-}
-
-.upi-box {
-    margin-top: 28px;
-    padding: 18px;
-    border-radius: 15px;
-    background: #f1f2f4;
-}
-
-.upi-label {
-    color: #777;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    margin-bottom: 8px;
-}
-
-.upi-id {
-    font-size: 20px;
-    font-weight: bold;
-    color: #111;
-}
-
-.note {
-    margin-top: 22px;
-    color: #777;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-@media(max-width: 480px) {
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172943">
+  <title>Marathon 2026 | Registration Payment</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; padding: 24px 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #142238, #263d5b);
+      color: #171717;
+    }
     .card {
-        padding: 32px 20px;
+      width: 100%; max-width: 620px; padding: 42px 34px;
+      background: #fff; border-radius: 26px; text-align: center;
+      box-shadow: 0 16px 45px rgba(0,0,0,.2);
     }
+    .college {
+      color: #3768c9; font-size: 14px; font-weight: 800;
+      letter-spacing: 2px; line-height: 1.6;
+    }
+    h1 { margin: 12px 0 8px; font-size: clamp(30px, 7vw, 42px); }
+    .subtitle { margin: 0 0 34px; color: #666; font-size: 18px; }
+    .prompt { margin: 0 0 22px; font-size: 19px; font-weight: 700; }
+    .pay-button, .action-button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 58px; border: 0; border-radius: 14px;
+      padding: 16px 24px; background: #16a34a; color: #fff;
+      font-size: 19px; font-weight: 800; text-decoration: none;
+      cursor: pointer; transition: background .18s, transform .18s;
+    }
+    .pay-button { width: 100%; max-width: 390px; }
+    .pay-button:hover, .action-button:hover { background: #12833d; }
+    .pay-button:active, .action-button:active { transform: scale(.98); }
+    .upi-box {
+      margin: 26px auto 18px; padding: 17px 12px;
+      background: #f1f2f4; border-radius: 15px;
+    }
+    .upi-label { color: #777; font-size: 13px; font-weight: 800; letter-spacing: 1.4px; margin-bottom: 7px; }
+    .upi-id { font-size: 20px; font-weight: 800; overflow-wrap: anywhere; }
+    .note { color: #737373; font-size: 14px; line-height: 1.65; margin: 0; }
 
-    h1 {
-        font-size: 30px;
+    /* QR popup */
+    .modal {
+      position: fixed; inset: 0; z-index: 10; display: none;
+      align-items: center; justify-content: center; padding: 18px;
+      background: rgba(7, 17, 31, .78);
     }
-}
-</style>
+    .modal.open { display: flex; }
+    .modal-panel {
+      position: relative; width: 100%; max-width: 430px;
+      max-height: 92vh; overflow-y: auto; padding: 26px 22px 22px;
+      background: #fff; border-radius: 22px; text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    }
+    .close {
+      position: absolute; top: 10px; right: 13px; width: 38px; height: 38px;
+      border: 0; border-radius: 50%; background: #eef0f2; color: #333;
+      font-size: 25px; cursor: pointer;
+    }
+    .modal h2 { margin: 8px 34px 7px; font-size: 23px; }
+    .modal-sub { margin: 0 0 16px; color: #666; font-size: 14px; line-height: 1.5; }
+    .qr-frame {
+      width: min(100%, 310px); margin: 0 auto 17px; padding: 10px;
+      border: 1px solid #e3e6e9; border-radius: 16px; background: #fff;
+    }
+    .qr-frame img { display: block; width: 100%; height: auto; }
+    .modal .action-button { width: min(100%, 310px); min-height: 52px; font-size: 16px; }
+    .modal-upi { margin: 14px 0 0; color: #555; font-size: 13px; overflow-wrap: anywhere; }
+    .modal-upi strong { color: #171717; }
+    @media (max-width: 480px) {
+      .card { padding: 32px 20px; border-radius: 22px; }
+      .college { font-size: 11px; letter-spacing: 1.3px; }
+      .subtitle { font-size: 16px; }
+      .prompt { font-size: 17px; }
+      .pay-button { font-size: 17px; }
+    }
+  </style>
 </head>
-
 <body>
-
-<div class="card">
-
-    <div class="college">
-        SHRI KUMARAN COLLEGE OF ARTS AND SCIENCE
-    </div>
-
+  <main class="card">
+    <div class="college">SHRI KUMARAN COLLEGE OF ARTS AND SCIENCE</div>
     <h1>MARATHON 2026</h1>
-
     <p class="subtitle">Registration Payment</p>
 
-    <p class="instruction">
-        Click below to make your payment
-    </p>
+    <p class="prompt">Click below to make your payment</p>
+    <button class="pay-button" id="openPayment" type="button">PAY NOW</button>
 
-    <a class="pay-button"
-       href="upi://pay?pa=bhqr.2091961a%40sib&amp;pn=KUMARAN%20COLLEGE%20CANTEEN&amp;cu=INR&amp;tn=Marathon%202026%20Registration">
-        OPEN COLLEGE PAYMENT
-    </a>
-
-    <div class="upi-box">
-        <div class="upi-label">COLLEGE UPI ID</div>
-        <div class="upi-id">bhqr.2091961A@sib</div>
-    </div>
+    <section class="upi-box" aria-label="College UPI details">
+      <div class="upi-label">COLLEGE UPI ID</div>
+      <div class="upi-id">bhqr.2091961A@sib</div>
+    </section>
 
     <p class="note">
-        Enter your registration payment amount manually
-        in your UPI application. Verify the college
-        recipient details before completing payment.
-        After successful payment, return to the
-        registration form and upload your screenshot.
+      Enter your applicable registration amount in your UPI app.
+      Verify that the recipient is KUMARAN COLLEGE CANTEEN before paying.
+      After successful payment, return to the registration form and upload
+      your payment confirmation screenshot.
     </p>
+  </main>
 
-</div>
+  <div class="modal" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button class="close" id="closePayment" type="button" aria-label="Close">&times;</button>
+      <h2 id="modalTitle">Scan &amp; Pay</h2>
+      <p class="modal-sub">Scan this original college QR code with Google Pay, PhonePe, Paytm or another UPI app. Enter your amount manually.</p>
+      <div class="qr-frame">
+        <img src="college_upi_qr.png" alt="Original college merchant UPI QR code">
+      </div>
+      <a class="action-button" href="college_upi_qr.png" download="Marathon-2026-College-QR.png">DOWNLOAD QR CODE</a>
+      <p class="modal-upi">UPI ID: <strong>bhqr.2091961A@sib</strong></p>
+    </div>
+  </div>
 
+  <script>
+    const modal = document.getElementById('paymentModal');
+    const openButton = document.getElementById('openPayment');
+    const closeButton = document.getElementById('closePayment');
+
+    function openModal() {
+      modal.classList.add('open');
+      closeButton.focus();
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      openButton.focus();
+    }
+
+    openButton.addEventListener('click', openModal);
+    closeButton.addEventListener('click', closeModal);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+  </script>
 </body>
 </html>
